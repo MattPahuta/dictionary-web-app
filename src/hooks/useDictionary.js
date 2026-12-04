@@ -85,7 +85,6 @@ export function useDictionary() {
       setStatus('success');
 
     } catch {
-      // fetch() itself threw — true network failure
       setError(normalizeError('network'));
       setStatus('error');
     }
