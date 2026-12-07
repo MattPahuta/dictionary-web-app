@@ -4,22 +4,19 @@ const BASE_URL = 'https://api.dictionaryapi.dev/api/v2/entries/en';
 
 function extractPhonetic(entry) {
   const { phonetic, phonetics = [] } = entry;
-  const withAudio = phonetics.find((p) => p.audio && p.audio.trim() !== '');
   const withText = phonetics.find((p) => p.text && p.text.trim() !== '');
 
   return {
-    text: withAudio?.text || withText?.text || phonetic || '',
-    audio: withAudio?.audio || null,
+    text: withText?.text || phonetic || '',
   }
 }
 
 function normalizeEntry(entry) {
-  const { text: phoneticText, audio: audioUrl } = extractPhonetic(entry);
+  const { text: phoneticText } = extractPhonetic(entry);
 
   return {
     word: entry.word,
     phonetic: phoneticText,
-    audioUrl,
     meanings: entry.meanings.map((m) => ({
       partOfSpeech: m.partOfSpeech,
       definitions: m.definitions.map((d) => ({
